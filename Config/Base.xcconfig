@@ -1,0 +1,5 @@
+// One identifier drives both targets and the WidgetKit control kind.
+MENUBAR_APP_ID = io.github.ChosenOn1.MenuBarSwitch
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+#include? "Local.xcconfig"

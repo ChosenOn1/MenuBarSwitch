@@ -1,0 +1,449 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F97388968F3380D17E80FDAC /* AppIcon.icns in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3130F66ED5DCB8B0A370C041 /* AppIcon.icns */;
+		};
+		2155CAB4393CAB0897F4F3EC /* MenuBarControl.appex in Embed App Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = C5E2C4D960498E386ADA9B74 /* MenuBarControl.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9DD70E9AA8DEF6A038C4823D /* Control Proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 985959785319747668373CC6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E5C3F6EEF7C0B6F621C2CB5E;
+			remoteInfo = MenuBarControl;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B62E6A9E66C4EFFAFE2689C5 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2155CAB4393CAB0897F4F3EC /* MenuBarControl.appex in Embed App Extensions */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		883C829F52890609619DF650 /* Base.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Base.xcconfig;
+			sourceTree = "<group>";
+		};
+		9CDCA0CAE8AD1040E69F9C0F /* MenuBarSwitch.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = MenuBarSwitch.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C5E2C4D960498E386ADA9B74 /* MenuBarControl.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = MenuBarControl.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3130F66ED5DCB8B0A370C041 /* AppIcon.icns */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.icns;
+			path = AppIcon.icns;
+			sourceTree = "<group>";
+		};
+		D43401F78D148C49CCAFA8C8 /* App-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "App-Info.plist";
+			sourceTree = "<group>";
+		};
+		3896D905C8A172077FFCE0E9 /* Control-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Control-Info.plist";
+			sourceTree = "<group>";
+		};
+		D081EA01EF0FFA019C94B098 /* Control.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Control.entitlements;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0D04BFEB7D64B71C74FC925C /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		E3C4B39D6D5013477C98CD58 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		32D7E82082479B8CB546187F /* Control */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Control;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2391036C10D37F21F021DA8C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4625BDB203074DBE53FCF08 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4EDC8BFAFC6BD936B849F38C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9CDCA0CAE8AD1040E69F9C0F /* MenuBarSwitch.app */,
+				C5E2C4D960498E386ADA9B74 /* MenuBarControl.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E89B30AA1DC30A6AD8C34610 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3130F66ED5DCB8B0A370C041 /* AppIcon.icns */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		87E89ABB4C1C551FE08D355D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				883C829F52890609619DF650 /* Base.xcconfig */,
+				D43401F78D148C49CCAFA8C8 /* App-Info.plist */,
+				3896D905C8A172077FFCE0E9 /* Control-Info.plist */,
+				D081EA01EF0FFA019C94B098 /* Control.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		44CB005EE2E65D9CC817B0A0 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				0D04BFEB7D64B71C74FC925C /* App */,
+				E3C4B39D6D5013477C98CD58 /* Shared */,
+				32D7E82082479B8CB546187F /* Control */,
+				E89B30AA1DC30A6AD8C34610 /* Resources */,
+				87E89ABB4C1C551FE08D355D /* Config */,
+				4EDC8BFAFC6BD936B849F38C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00F801122166BCE25B3ED958 /* MenuBarSwitch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84428DD7B0868B01C94E034B /* Configurations for MenuBarSwitch */;
+			buildPhases = (
+				946704EF20324B314D5C4A62 /* Sources */,
+				2391036C10D37F21F021DA8C /* Frameworks */,
+				26495C4A1F65EA2A9AC49E5F /* Resources */,
+				B62E6A9E66C4EFFAFE2689C5 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				89B3ACA1C75CDB7702CA9477 /* Control Dependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0D04BFEB7D64B71C74FC925C /* App */,
+				E3C4B39D6D5013477C98CD58 /* Shared */,
+			);
+			name = MenuBarSwitch;
+			productName = MenuBarSwitch;
+			productReference = 9CDCA0CAE8AD1040E69F9C0F /* MenuBarSwitch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E5C3F6EEF7C0B6F621C2CB5E /* MenuBarControl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9456A575D8CE4018E467DF64 /* Configurations for MenuBarControl */;
+			buildPhases = (
+				36FA3A88F9C242916F64C604 /* Sources */,
+				F4625BDB203074DBE53FCF08 /* Frameworks */,
+				F7C0AB86BF388B6FD5466F54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				32D7E82082479B8CB546187F /* Control */,
+				E3C4B39D6D5013477C98CD58 /* Shared */,
+			);
+			name = MenuBarControl;
+			productName = MenuBarControl;
+			productReference = C5E2C4D960498E386ADA9B74 /* MenuBarControl.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		985959785319747668373CC6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					00F801122166BCE25B3ED958 = {
+						CreatedOnToolsVersion = 27.0;
+						ProvisioningStyle = Manual;
+					};
+					E5C3F6EEF7C0B6F621C2CB5E = {
+						CreatedOnToolsVersion = 27.0;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = AB2C82E56EDD021BCF80DA9D /* Configurations for Project */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 44CB005EE2E65D9CC817B0A0 /* Root */;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4EDC8BFAFC6BD936B849F38C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00F801122166BCE25B3ED958 /* MenuBarSwitch */,
+				E5C3F6EEF7C0B6F621C2CB5E /* MenuBarControl */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		26495C4A1F65EA2A9AC49E5F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F97388968F3380D17E80FDAC /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7C0AB86BF388B6FD5466F54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		946704EF20324B314D5C4A62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		36FA3A88F9C242916F64C604 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		89B3ACA1C75CDB7702CA9477 /* Control Dependency */ = {
+			isa = PBXTargetDependency;
+			target = E5C3F6EEF7C0B6F621C2CB5E /* MenuBarControl */;
+			targetProxy = 9DD70E9AA8DEF6A038C4823D /* Control Proxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5D539133A5C051BF6110ED3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MENUBAR_APP_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HOST_APP";
+			};
+			name = Debug;
+		};
+		E7FC13E74BC61F3B4A4B203A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MENUBAR_APP_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HOST_APP";
+			};
+			name = Release;
+		};
+		FBF9963D1DF7F26CEE4ED9E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Config/Control.entitlements";
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = "Config/Control-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MENUBAR_APP_ID).Control";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) CONTROL_EXTENSION";
+			};
+			name = Debug;
+		};
+		EF95036DAF10312CCB15705A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Config/Control.entitlements";
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = "Config/Control-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MENUBAR_APP_ID).Control";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) CONTROL_EXTENSION";
+			};
+			name = Release;
+		};
+		57BBCBE8BBAB7455A0E6C9F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 883C829F52890609619DF650 /* Base.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 5;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0.4;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		40DD10D40658EE57A3010E43 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 883C829F52890609619DF650 /* Base.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 5;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0.4;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		84428DD7B0868B01C94E034B /* Configurations for MenuBarSwitch */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D539133A5C051BF6110ED3A /* Debug */,
+				E7FC13E74BC61F3B4A4B203A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9456A575D8CE4018E467DF64 /* Configurations for MenuBarControl */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FBF9963D1DF7F26CEE4ED9E2 /* Debug */,
+				EF95036DAF10312CCB15705A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB2C82E56EDD021BCF80DA9D /* Configurations for Project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57BBCBE8BBAB7455A0E6C9F5 /* Debug */,
+				40DD10D40658EE57A3010E43 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 985959785319747668373CC6 /* Project object */;
+}
