@@ -39,7 +39,45 @@ private final class MockLoginItem: LoginItemService {
 @main
 enum SyncTests {
     @MainActor
+    static func testDeferredControlReload() throws {
+        for initial in [true, false] {
+            let store = MockPreferences()
+            store.values = .target(show: initial)
+            let model = MenuBarController(store: store, loginItem: MockLoginItem(),
+                                          itemDefaults: nil, reload: {})
+            // The archived control still shows the state before the menu click.
+            try model.toggleFromMenuBar()
+            model.refresh()
+            try model.handleControl(!initial, snapshotID: "old", displayed: initial)
+            precondition(store.values == .target(show: initial) && store.writeCount == 2)
+            try model.handleControl(!initial, snapshotID: "old", displayed: initial)
+            precondition(store.values == .target(show: initial) && store.writeCount == 2)
+
+            // A fresh presentation must still respond to the same target.
+            try model.handleControl(!initial, snapshotID: "fresh", displayed: initial)
+            precondition(store.values == .target(show: !initial) && store.writeCount == 3)
+            try model.toggleFromMenuBar()
+            try model.handleControl(!initial, snapshotID: "fresh", displayed: initial)
+            precondition(store.values == .target(show: initial) && store.writeCount == 4)
+            try model.handleControl(!initial, snapshotID: "latest", displayed: initial)
+            precondition(store.values == .target(show: !initial) && store.writeCount == 5)
+
+            // External changes and legacy requests must not trigger a blind toggle.
+            try model.toggleFromMenuBar()
+            store.values = .target(show: !initial)
+            model.refresh()
+            try model.handleControl(!initial, snapshotID: "external", displayed: initial)
+            precondition(store.writeCount == 6)
+            try model.toggleFromMenuBar()
+            try model.handleControl(initial, snapshotID: nil, displayed: nil)
+            precondition(store.values == .target(show: initial) && store.writeCount == 7)
+        }
+        print("PASS: deferred control reload, fresh and duplicate requests, external and legacy values")
+    }
+
+    @MainActor
     static func main() throws {
+        try testDeferredControlReload()
         let store = MockPreferences()
         let login = MockLoginItem()
         var reloads = 0

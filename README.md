@@ -64,6 +64,7 @@ CODE_SIGN_IDENTITY = Apple Development
 ## 实现与限制
 
 - AppKit 只创建一个 `NSStatusItem`。WidgetKit 的 `ControlWidgetToggle` 用 `SetValueIntent` 将目标值交给主应用。主线程写入后回读并请求刷新，系统决定控件的实际绘制时间。
+- 控制中心关闭时，macOS 可能延迟刷新。若上次操作来自菜单栏，控件还停留在旧画面，应用会根据当前状态处理这次点按。主进程会记住最近 16 个控件请求，防止重复投递导致再次切换。
 - 全屏与桌面状态分别读取 `AppleMenuBarVisibleInFullscreen` 和 `_HIHideMenuBar`。主应用也维护 `com.apple.controlcenter` 中的 `AutoHideMenuBarOption`。如果全屏标记缺失，两个入口统一按全屏自动隐藏显示，读取时不会补写。
 - 写入或回滚前会核对现值。检测到其他进程的改动时会停止并提示检查。两个偏好域之间没有原子事务，仍应避免同时运行自动切换脚本。
 - 这些偏好键和变更通知属于 macOS 的实现细节。升级系统后建议重新验证。

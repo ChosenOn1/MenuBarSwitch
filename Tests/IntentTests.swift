@@ -6,7 +6,14 @@ import Foundation
 final class MenuBarController {
     static let shared = MenuBarController()
     private(set) var requests: [Bool] = []
-    func setVisible(_ value: Bool) throws { requests.append(value) }
+    func handleControl(_ value: Bool, snapshotID: String?, displayed: Bool?) throws {
+        if requests.isEmpty {
+            precondition(snapshotID == nil && displayed == nil)
+        } else {
+            precondition(snapshotID == "render-1" && displayed == !value)
+        }
+        requests.append(value)
+    }
 }
 
 @main
@@ -17,8 +24,8 @@ enum IntentTests {
         precondition(SetMenuBarIntent.supportedModes == .background)
         precondition(!SetMenuBarIntent.isDiscoverable)
         let states = [true, false, false, true]
-        for state in states {
-            let intent = SetMenuBarIntent()
+        for (index, state) in states.enumerated() {
+            let intent = index == 0 ? SetMenuBarIntent() : SetMenuBarIntent(snapshotID: "render-1", displayed: !state)
             intent.value = state
             _ = try await intent.perform()
         }

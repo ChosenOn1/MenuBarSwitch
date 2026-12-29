@@ -36,6 +36,12 @@ final class MenuBarController: ObservableObject {
     private let loginItem: LoginItemService
     private let itemDefaults: UserDefaults?
     private let reloadControl: () -> Void
+    private var lastMenuChange: MenuBarValues?
+    private struct ControlRequest: Equatable {
+        let snapshotID: String
+        let target: Bool
+    }
+    private var handled: [ControlRequest] = []
 
     init(store: MenuBarStore = SystemMenuBarStore(),
          loginItem: LoginItemService = SMAppService.mainApp,
@@ -65,7 +71,9 @@ final class MenuBarController: ObservableObject {
     }
 
     func refresh(forceReload: Bool = false) {
-        let current = writer.store.read().mode
+        let snapshot = writer.store.read()
+        if snapshot != lastMenuChange { lastMenuChange = nil }
+        let current = snapshot.mode
         let changed = mode != current
         if changed {
             mode = current
@@ -86,11 +94,34 @@ final class MenuBarController: ObservableObject {
     func toggleFromMenuBar() throws {
         // Check the same snapshot we inverted when committing the change.
         let snapshot = writer.store.read()
-        try setVisible(!snapshot.mode.showsInFullScreen, basedOn: snapshot)
+        let target = !snapshot.mode.showsInFullScreen
+        try setVisible(target, basedOn: snapshot)
+        lastMenuChange = .target(show: target)
+    }
+
+    func handleControl(_ value: Bool, snapshotID: String?, displayed: Bool?) throws {
+        guard let snapshotID, let displayed else {
+            // A control archived by an older version carries only the target.
+            try setVisible(value)
+            return
+        }
+        let request = ControlRequest(snapshotID: snapshotID, target: value)
+        guard !handled.contains(request) else {
+            refresh(forceReload: true)
+            return
+        }
+        // macOS can defer reloading a hidden control. If our own menu click
+        // already set its requested target, honor this new click exactly once.
+        let live = writer.store.read()
+        let stale = live == lastMenuChange && displayed != value && live.mode.showsInFullScreen == value
+        try setVisible(stale ? !value : value, basedOn: live)
+        handled.append(request)
+        if handled.count > 16 { handled.removeFirst() }
     }
 
     func setVisible(_ show: Bool, basedOn snapshot: MenuBarValues? = nil) throws {
         menuProblem = nil
+        lastMenuChange = nil
         do {
             // A write can restore the cached mode before an external change
             // notification arrives. The control still needs the final value.
